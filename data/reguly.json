@@ -1,0 +1,7 @@
+{
+  "jedzenie": [ "biedronka", "lidl", "restauracja" ],
+  "transport": [ "uber", "orlen" ],
+  "mieszkanie": [ "czynsz" ],
+  "rozrywka": [ "kino", "netflix" ],
+  "zdrowie": [ "apteka" ]
+}

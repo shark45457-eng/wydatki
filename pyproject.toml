@@ -1,7 +1,7 @@
 [project]
 name = "wydatki"
 version = "0.1.0"
-description = "Add your description here"
+description = "Analizator wydatków osobistych"
 readme = "README.md"
 authors = [
     { name = "Vlad", email = "shark45457@gmail.com" }
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-wydatki = "wydatki:main"
+wydatki = "wydatki.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

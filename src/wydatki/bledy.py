@@ -13,5 +13,6 @@ class BladDanych(BladAnalizatora):
 class BladKategoryzacji(BladAnalizatora):
     """Niepoprawne reguły kategoryzacji."""
 
+
 class BladDuplikatu(BladAnalizatora):
     """Taka transakcja już istnieje w bazie."""

@@ -11,7 +11,10 @@ class Analizator:
     """Analizuje wydatki (transakcje z ujemną kwotą); kwoty w wynikach są dodatnie."""
 
     def __init__(self, transakcje: list[Transakcja], kategoryzator: Kategoryzator):
+        # Kompozycja: Analizator zawiera Kategoryzator oraz listę transakcji.
         self.kategoryzator = kategoryzator
+        # Transakcje są niezmienne, więc tworzymy kopie z przypisaną kategorią
+        # (replace); lista przekazana z zewnątrz pozostaje nietknięta. ((frozen=True))
         self.transakcje = [
             replace(t, kategoria=kategoryzator.kategoryzuj(t.opis)) for t in transakcje
         ]
@@ -20,8 +23,9 @@ class Analizator:
         wiersze = [
             {"data": t.data, "kategoria": t.kategoria, "kwota": -t.kwota}
             for t in self.transakcje
-            if t.kwota < 0
+            if t.kwota < 0 # wpływy (np. pensja) pomijamy
         ]
+        # columns=... gwarantuje poprawne kolumny także dla pustej listy
         ramka = pd.DataFrame(wiersze, columns=["data", "kategoria", "kwota"])
         ramka["data"] = pd.to_datetime(ramka["data"])
         ramka["miesiac"] = ramka["data"].dt.strftime("%Y-%m")

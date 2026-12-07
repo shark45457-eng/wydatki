@@ -1,3 +1,6 @@
+# Własne wyjątki aplikacji. Wszystkie dziedziczą po BladAnalizatora, dzięki czemu
+# w jednym miejscu (np. w cli.py) można złapać każdy z nich jednym "except".
+
 class BladAnalizatora(Exception):
     """Bazowy wyjątek aplikacji."""
 
